@@ -12,6 +12,6 @@ ARMATAK is a server side Arma 3 addons for streaming unit positions to TAK Clien
 4. Also, the whole TAK environment is developed to give information for the client, not remove information, so by using ARMATAK, that points to a single FTS instance, you have to assume that every user will be displayed on the TAK platform, even the ones on the other side, and the other side will can connect just by using the same address as the dedicated server, i wish i can have a different approach that could make possible using ARMATAK on PvP sessions, but that is what we have for now.  
 5. It is strongly recommended to use a dedicated server;
 
-### Get in Touch
+# Get in Touch
 
 [Join the Discord Server for ARMATAK!](https://discord.gg/svK64PCycU)
