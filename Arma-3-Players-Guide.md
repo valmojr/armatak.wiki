@@ -2,7 +2,7 @@
 
 For the Arma 3 players, starting on ATAK environment is a little bit of a mess, the app is not user friendly and most of the configuration are not out of the packaged done. Before jumping into a Arma 3 game sessions using ARMATAK, i highly recommend you to spend some time playing with the ATAK app doing this stuff:
 
-## ATAK Environment Introduction for Arma 3 Players using ARMATAK and OpenTAKServer  
+## Introduction for Arma 3 Players using ARMATAK and OpenTAKServer  
 
 * Install map imagery with the data packages from [ATAK Maps releases](https://github.com/joshuafuller/ATAK-Maps).  
 * Check out some ATAK tutoriais/introduction from [TRex Arms](https://www.youtube.com/watch?v=WXuQERL_e8M&list=PLH2nRtwLhBm-EUXR-_17QrkVRbnJBK7az), [COTAK](https://www.youtube.com/watch?v=GVMSY_oPg10), [TAK Syndicate](https://www.youtube.com/watch?v=NF_FugV94DY), and many others
