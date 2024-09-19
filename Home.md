@@ -1,4 +1,4 @@
-![ARMATAK FRAME LOGO](https://media.githubusercontent.com/media/valmojr/armatak/main/files/picture.png)
+![ARMATAK FRAME LOGO](https://media.githubusercontent.com/media/valmojr/armatak/main/picture.png)
 
 # Project Concept
 
