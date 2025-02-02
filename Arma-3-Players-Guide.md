@@ -1,6 +1,6 @@
 # ARMATAK Player's Guide
 
-It's highly recommended to configure ARMATAK stuff locally BEFORE you're joining a multiplayer session.
+For the newcomers to the TAK environment: ATAK (Android Team Awareness Kit) is a Situation Awareness application used by many military, law enforcement, concerned citizens in the world. In game, you can use it as a realistic blue force tracker to know where your allies are, where they are pointing and share information if you have never used it, take some time to test it before you join a game session that will use ATAK with ARMATAK.
 
 ATAK -> Android App for Situation Awareness  
 ARMATAK -> Arma 3 mod that sends the player's position to a websocket connection  
