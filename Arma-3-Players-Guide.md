@@ -5,12 +5,13 @@ For the newcomers to the TAK environment: ATAK (Android Team Awareness Kit) is a
 ATAK -> Android App for Situation Awareness  
 ARMATAK -> Arma 3 mod that sends the player's position to a websocket connection  
 SIMTAK -> App that will connect into a websocket and mock the device's location based on information provided by the websocket.
+CoT -> Cursor Over Time, is the marker designation on ATAK, you can have player's CoTs, NATO 2525c CoTs, custom draw CoTs...
 
 ## Installation
 
 ### ATAK Installation
 
-ATAK-CIV is publicly available on [Play Store](https://play.google.com/store/apps/details?id=com.atakmap.app.civ&hl=pt_BR), download and authorize the permissions on your phone (there are many of them, it quite makes sense because of the functions required). If you are not going to use SIMTAK, just go to your connections and add the desired TAK Server instance that your game session will use and you are good to go, if not, follow the SIMTAK installation bellow.
+ATAK-CIV is publicly available on [Play Store](https://play.google.com/store/apps/details?id=com.atakmap.app.civ&hl=pt_BR), download and authorize the permissions on your phone (there are many of them, but it quite makes sense because of the functions required). If you are not going to use SIMTAK, just go to your connections and add the desired TAK Server instance that your game session will use and you are good to go **using ATAK without SIMTAK is the easiest way to play with ARMATAK and can fit most of the newcomers**, but you will see a CoT as third person instead of yourself that is playing, that's why we have the feature to mock your phone's location.
 
 ### ARMATAK Installation
 
@@ -33,7 +34,7 @@ If you are using a Samsung device, there is a "Adaptive Battery" feature for bat
 
 ## ARMATAK and SIMTAK usage
 
-Remember to disable Battleye before starting the game, after stating the game, right on briefing screen or inside the game already, ARMATAK's websocket should be running by default, but you can check if it's up and running on the log located in:  
+**Remember to disable Battleye before starting the game**, after stating the game, right on briefing screen or inside the game already, ARMATAK's websocket should be running by default, but you can check if it's up and running on the log located in:  
 
 ```path
 <your arma 3 mod folder>/armatak.log
@@ -46,7 +47,7 @@ It should be getting something like this:
 2024-12-12T02:46:04.471617600-03:00 ws - Listening for new connections on 0.0.0.0:4152.
 ```
 
-Then you can get your phone and open SIMTAK, it should look like this:
+"0.0.0.0" means that your Socket connection is runnning on LAN, soo the phone must be on the same network as the computer running Arma 3. You can get your phone and open SIMTAK, it should look like this:
 
 ![Simtak Start](./data/simtak_start.png)
 
