@@ -27,7 +27,3 @@ Assuming that you already have your OpenTAKServer, FreeTAKServer or OG TAK Serve
 * There is a severe change that the socket will disconnect in long time persitent missions, and the player/server admin will have to manually restart the server using the CoT Router zeus module, i am working on it.
 
 if you are facing problems, or want some help, please join our [Discord](https://discord.com/invite/svK64PCycU) and let's check this out.
-
-## Known Issues
-
-* Sometimes the UDP Socket for clientside or the TCP Socket for serverside connections won't work if you had a previous game session opened, in order for the sockets to work, it must be runned once when game starts, soo after leaving a game session, restart your Arma 3 server or client if the socket didn't work properly.
