@@ -6,7 +6,7 @@ This guide assumes that i have already understood the player's step by step to u
 
 ## 3Den Editor Setup
 
-Assuming that you already have your OpenTAKServer, FreeTAKServer or OG TAK Server instance up and running, connect your ATAK/WinTAK/iTAK to test the connection between your device, the communication between the ARMATAK Socket and the TAK Server os done using a TCP Connection (at least for now), remember to check if it`s enabled, now here is a arma 3 side stepguide:  
+Assuming that you already have your OpenTAKServer, OG TAK Server or whatever instance up and running, connect your ATAK/WinTAK/iTAK to test the connection between your device, the communication between the ARMATAK Socket and the TAK Server os done using a TCP Connection (at least for now), remember to check if it`s enabled, now here is a arma 3 side stepguide:  
 
 1. Open the mission in the 3den Editor and go to the Modules tab.
 2. Select the "Team Awareness Kit -> ARMATAK CoT Router" to your scenario
