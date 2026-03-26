@@ -19,7 +19,6 @@ It supports two different workflows:
 
 - [Mission Maker Guide](./Arma-3-Mission-Maker-Guide)
 - [Player Guide](./Arma-3-Players-Guide)
-- [Authenticated CoT Router Guide](./Authenticated-CoT-Router)
 - [Video Streaming Guide](./Video-Streaming-Guide)
 
 ## Get in Touch
