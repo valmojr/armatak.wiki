@@ -1,28 +1,71 @@
-# ARMATAK Player's Guide
+# Player Guide
 
-For the newcomers to the TAK environment: ATAK (Android Team Awareness Kit) is a Situation Awareness application used by many military, law enforcement and concerned citizens in the world. In game, you can use it as a realistic blue force tracker to know where your allies are, where they are pointing and share information. If you have never used it, take some time to test it before you join a game session that will use ATAK with ARMATAK. Using the ARMATAK mod, you have two ways to use ATAK, the first and simple one is to connect to the TAK Server or network defined by your mission maker, you will be able to see the points as in "third person" view, it won't mock your phone's info, but you will be able to see stuff. The other and a bit more complex way is to connect your Arma 3 to the ATAK UDP Socket, that will change your phone's location, bearing and speed into the game's location and there is no better way to simulate a phone in the arma 3 scenario that moving the phone's geoinformation into it.
+ARMATAK can be used in two different ways from a player's perspective:
+- passive viewing, where the mission server publishes the game state and you just connect your TAK client on the same network to check it.
+- active EUD integration, where your own ATAK device follows your in-game position, pretending that your phone's GPS is pointing to Altis (or whatever map you want).
 
-* ATAK -> Android App for Situation Awareness  
-* ARMATAK -> Arma 3 mod that sends the player's position to a websocket connection
-* CoT -> Cursor Over Time, is the marker designation on ATAK, you can have player's CoTs, NATO 2525c CoTs, custom draw CoTs...
-* EUD -> End User Device, your phone, tablet, desktop or any device that will use ATAK.
+## Basic Terms
 
-## Don't be doxxed
+- `ATAK`: Android Team Awareness Kit
+- `TAK`: the broader ecosystem and protocol family
+- `CoT`: Cursor on Target XML used to exchange entities, markers and events
+- `EUD`: end-user device such as a phone, tablet or laptop running a TAK client
 
-Be advised, since in most cases you will be sending your phone's location to the TAK Server/Network, it's highly recommended to hide your real location using a Fake GPS app. ARMATAK Client Socket will work even when you are using it because it will connect directly into the ATAK app. ATAK will only shows your in game location when Arma 3 is running and ARMATAK is connected to the ATAK Socket, if somehow your game crashes or your phone's socket disconect, you will send your real location to everyone.
+## What You Need
+
+- ARMATAK loaded in Arma 3
+- a TAK client such as ATAK, WinTAK or iTAK
+- the TAK server or network details provided by the mission maker
+
+## Third Person EUD
+
+If the mission maker is running the server-side CoT router, the simplest path is:
+1. Connect your TAK client to the mission's TAK server.
+2. Join the Arma session.
+3. Watch the feed in TAK.
+
+In this mode, you do not need to connect your phone directly to Arma. The Arma mission server is already exporting the data for you.
+
+## First Person EUD
+
+If the mission uses the client-side ARMATAK workflow, you can connect your own ATAK device to Arma and have it reflect your in-game movement.
+
+Typical flow:
+1. Connect the TAK client to the correct TAK server or network.
+2. Open Arma 3 with ARMATAK loaded.
+3. Use the ARMATAK action to connect to your EUD.
+4. Enter your device local network address when prompted.
+5. Confirm the TAK client is now following the in-game location instead of the real device location.
+6. If you are playing on single player, you are good to go, if not, your phone must connect to the same TAK Server, local network or VPN as the other players.
+
+## Privacy Warning
+
+If you are using the client-side EUD integration, be careful with your real location.
+
+If the EUD link drops and your TAK client falls back to the physical device GPS, you may start transmitting your real position again. If that matters for your setup, use a fake GPS workflow or test on a controlled network first. IronTAK will filter your real location if needed, but other TAK Server providers won't.
 
 ## Installation
 
-### ATAK Installation
+### TAK Client
 
-ATAK-CIV is publicly available on [Play Store](https://play.google.com/store/apps/details?id=com.atakmap.app.civ&hl=pt_BR), download and authorize the permissions on your phone (there are many of them, but it quite makes sense because of the functions required).
+ATAK-CIV is publicly available on the [Play Store](https://play.google.com/store/apps/details?id=com.atakmap.app.civ&hl=pt_BR).
 
-### ARMATAK Installation
+### ARMATAK
 
-ARMATAK is publicy available in the Arma 3 Steam Workshop and Github, just subscribe on Steam Workshop and Steam should handle the installation of ARMATAK.
+ARMATAK is available through the Arma 3 Steam Workshop and GitHub releases.
 
-## Usage
+## Troubleshooting
 
-Arma 3 is opened with ARMATAK on your loaded mods, your phone has ATAK already connected to the TAK Server/VPN, if you want to just see the points in third person, you are good to go with the mission maker's defined entities to be displayed on TAK Server, BUT, if you wan't to go full deep into ATAK, there will be a ACE Self action called "Connect to EUD", this action will popup a form asking for your phone's local network address (if you are not connected to the same LAN in your computer and laptop this will make things way harder, you have to forward the phone's UDP socket port). Check this video to illustrate, after getting the "EUD Connected" message, you are good to go.
+If you do not see the mission feed:
+- confirm your TAK client is connected to the correct server
+- confirm the mission maker actually enabled a CoT router module
+- confirm you are in the right groups or channels if the TAK Server enforces transmission scope
+
+If your EUD integration is not working:
+- confirm your device and PC can reach each other
+- confirm the address entered in Arma is correct
+- check whether a VPN, firewall or separate LAN is blocking the socket
+
+## Video Example
 
 [![Watch the video](https://www.youtube.com/watch?v=uJeEk__O_NA/0.jpg)](https://www.youtube.com/watch?v=uJeEk__O_NA)

@@ -1,29 +1,106 @@
-# Mission Maker's Guide
+# Mission Maker Guide
 
-## Running the TAK Server
+This guide covers the current server-side ARMATAK workflow for 3DEN and Zeus, you don't need to setup a full TAK Server in order to play Arma 3 with ARMATAK, but connecting the Arma Server to a TAK Server allows you to stream more game data than the player's location itself. This guide won't get deep into a TAK Server configuration, you may have many options, the simplest one is paying a group at [IronTAK](https://irontak.com)
 
-This guide assumes that i have already understood the player's step by step to use ARMATAK, especially for helping newcomers as the mission maker. In order to fully run ARMATAK, you must have already configured a TAK Server (i highly recommend you to use [OpenTAKServer](https://docs.opentakserver.io/)) instance correctly. It's not a easy job for newcomers to the TAK environment but i always try to give a light on it. Check if your desired map is [already supported by ARMATAK](https://discord.com/channels/1261763286064562226/1262521841822470165), if not, you can [help to integrate it](https://discord.com/channels/1261763286064562226/1335297747435393146/1335297747435393146)
+## Before You Start
 
-## 3Den Editor Setup
+You need:
+- an Arma 3 mission with ARMATAK loaded
+- a TAK-compatible backend such as TAK Server, IronTAK or OpenTAKServer.
+- at least one TAK client already connected, so you can verify the feed
 
-Assuming that you already have your OpenTAKServer, OG TAK Server or whatever instance up and running, connect your ATAK/WinTAK/iTAK to test the connection between your device, the communication between the ARMATAK Socket and the TAK Server os done using a TCP Connection (at least for now), remember to check if it`s enabled, now here is a arma 3 side stepguide:  
+ARMATAK can publish through two transport modes:
+- `CoT Router (TCP)`
+- `CoT Router (Authenticated)`
 
-1. Open the mission in the 3den Editor and go to the Modules tab.
-2. Select the "Team Awareness Kit -> ARMATAK CoT Router" to your scenario
-3. Place it anywhere on the Map, in the current state of this project, there will be no different behavior on the location, this module will transmit every **linked** unit or vehicle connected to it, just remember to link the units, not the groups.
-4. Double Click on the module icon to fill your TAK Server instance informations with address (without any protocol like http as preffix) and the port number (default for TCP is 8088, only TCP is supported for now), pay attention on it, if you are using a dedicated server, be sure to add a address reachable by the dedicated server, if the machine running the Arma 3 Server is the same as the one running the TAK Server instance, insert localhost on it, if the TAK server and Arma 3 Server are in different local network it must be the external ip address, etecetera...
-5. If everything is ok, when you start your scenario you will get this message on the top right corner and the markers will be showed in the real map location for every module linked entity on the session, player units will stop being sent by the serverside armatak module when the unit player connects his EUD to the clientside module (to avoid duplicated markers), but it's up to the player to connect his EUD to the TAK Server and configure group side, role and callsign.
+Use the authenticated mode unless you intentionally want a legacy unauthenticated TCP feed.
+
+## Which Module Should You Use
+
+### CoT Router (TCP)
+
+Use this only if your server exposes unauthenticated TCP ingress.
+
+Fields:
+- `TAK Server Address`
+- `TAK Server TCP Port`
+
+Typical port:
+- `8088`
+
+### CoT Router (Authenticated)
+
+This is the recommended mode.
+
+Fields:
+- `TAK Server Address`
+- `Enrollment HTTPS Port`
+- `Enrollment Username`
+- `Enrollment Password`
+
+Typical port:
+- `8446` for enrollment
+
+## 3DEN Setup
+
+1. Open your mission in the 3DEN editor.
+2. Go to the modules list.
+3. Place either `CoT Router (TCP)` or `CoT Router (Authenticated)`.
+4. Fill only the fields required by that module.
+5. Sync the module to the entities you want to export.
+
+Notes:
+- Sync units and vehicles, not groups.
+- The module position on the map does not change behavior.
+- The Arma server must be able to reach the TAK server address you configure.
 
 ## Zeus Setup
 
-1. Using Zeus, use the CoT Router module, it will ask for the TAK Server and used port (remember that it must be a unsecure TCP connection), you should get a "Connected to Socket" message.
-2. Use the Mark Entity module on the entities you want to mark, be aware that groups are not allowed, you must select each unit, vehicles or static props are allowed.
-3. Same advise about user's EUD connected is applied.
+The same router modes are available in Zeus:
+- `CoT Router (TCP, Zeus)`
+- `CoT Router (Authenticated, Zeus)`
 
-### Tips
+After opening the dialog:
+1. Fill the required fields.
+2. Confirm the connection.
+3. Use `Mark Entity` on the units or vehicles you want to publish.
 
-* Both FreeTAKServer and OpenTAKServer won't work well with many markers sent by a single connection, errors are expected, test your mission a few times.
-* OpenTAKServer link with ARMATAK won't output 2 CoTs with the exact same callsign and id, soo after the game session ends is recommended to purge the open tak server data on the web ui and restart it.
-* There is a severe change that the socket will disconnect in long time persitent missions, and the player/server admin will have to manually restart the server using the CoT Router zeus module, i am working on it.
+Notes:
+- `Mark Entity` is entity-based, not group-based.
+- Units, vehicles and relevant world objects can be exported depending on the available CoT conversion path.
 
-if you are facing problems, or want some help, please join our [Discord](https://discord.com/invite/svK64PCycU) and let's check this out.
+## What Gets Published
+
+The server-side router currently emits CoT for:
+- infantry units
+- vehicles
+- autonomous vehicles and drones
+- digital pointers
+- selected custom markers and draw data exposed by the addon
+
+The router runs continuously while the mission is active and republishes the synced entities on a timed loop.
+
+## Recommended IronTAK Setup
+
+If you use IronTAK:
+- create a technical user for the session or server
+- assign that user only to the groups that should receive the feed
+- use `CoT Router (Authenticated)`
+
+That gives the session a real authenticated identity and lets IronTAK apply normal group scope and ACL logic.
+
+## Troubleshooting
+
+If nothing appears in TAK:
+- confirm the TAK client itself is connected and healthy
+- confirm the Arma server can resolve and reach the configured host
+- if you are using `CoT Router (TCP)`, confirm unauthenticated TCP is actually enabled on the server
+- if you are using `CoT Router (Authenticated)`, confirm enrollment credentials are valid
+- check `armatak.log` on the Arma side for transport errors
+
+If the feed worked but later stopped:
+- restart the router module through Zeus
+- verify the TAK backend is still accepting the target transport
+- inspect `armatak.log` and server logs together
+
+If you need help, join the [Discord](https://discord.gg/svK64PCycU).

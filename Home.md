@@ -1,9 +1,27 @@
-# Project Concept
+# ARMATAK
 
 ![ARMATAK FRAME LOGO](https://media.githubusercontent.com/media/valmojr/armatak/main/picture.png)
 
-ARMATAK allow players to check in game information on a ATAK device, using your phone as a real Blue Force Tracker with 3D imagery and video feed from the player's PoV. This mod needs a configured ATAK Server in order to work, check the documentation on GitHub or hop on Discord to get it working.
+ARMATAK is an Arma 3 addon that bridges game data into the TAK ecosystem.
+
+It supports two different workflows:
+- client-side EUD integration, where a player's device follows their in-game position
+- server-side CoT routing, where an Arma mission or dedicated server publishes entities directly to a TAK-compatible server
+
+## What It Can Do
+
+- Send unit, vehicle, pointer and marker CoT from Arma 3 to TAK.
+- Mirror Arma session data into ATAK, WinTAK or other TAK-compatible clients.
+- Use a simple legacy TCP route when your server exposes an unauthenticated TAK ingress.
+- Use TAK-style client certificate enrollment and then publish over authenticated mTLS.
+
+## Main Guides
+
+- [Mission Maker Guide](./Arma-3-Mission-Maker-Guide)
+- [Player Guide](./Arma-3-Players-Guide)
+- [Authenticated CoT Router Guide](./Authenticated-CoT-Router)
+- [Video Streaming Guide](./Video-Streaming-Guide)
 
 ## Get in Touch
 
-[Join the Discord Server for ARMATAK!](https://discord.gg/svK64PCycU)  
+[Join the Discord Server for ARMATAK!](https://discord.gg/svK64PCycU)
