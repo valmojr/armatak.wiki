@@ -25,4 +25,4 @@ It supports two different workflows:
 
 [Join the Discord Server for ARMATAK!](https://discord.gg/svK64PCycU)
 
-![Get Real](../armatak/delta_larp.png)
+![Get Real](https://raw.githubusercontent.com/valmojr/armatak/refs/heads/main/media/delta_larp.jpg)
