@@ -24,3 +24,5 @@ It supports two different workflows:
 ## Get in Touch
 
 [Join the Discord Server for ARMATAK!](https://discord.gg/svK64PCycU)
+
+![Get Real](../armatak/delta_larp.png)
