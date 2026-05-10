@@ -1,4 +1,4 @@
-# UAS Guide
+# UAS Tools Integration Guide
 
 ARMATAK exposes the Arma 3 UAV currently controlled by the player as a MAVLink aircraft. UAS Tool receives normal MAVLink telemetry, camera metadata, video stream information and supported command messages over UDP.
 
