@@ -2,23 +2,28 @@
 
 ![ARMATAK FRAME LOGO](https://media.githubusercontent.com/media/valmojr/armatak/main/picture.png)
 
-ARMATAK is an Arma 3 addon that bridges game data into the TAK ecosystem.
+ARMATAK is an Arma 3 addon that bridges live game data into the TAK ecosystem.
 
-It supports two different workflows:
-- client-side EUD integration, where a player's device follows their in-game position
+It supports three main workflows:
+
+- client-side EUD integration, where a player's ATAK device follows their in-game position
 - server-side CoT routing, where an Arma mission or dedicated server publishes entities directly to a TAK-compatible server
+- UAS integration, where Arma 3 UAVs appear in ATAK UAS Tool over MAVLink/UDP with video metadata, camera telemetry and basic command handling
 
 ## What It Can Do
 
 - Send unit, vehicle, pointer and marker CoT from Arma 3 to TAK.
 - Mirror Arma session data into ATAK, WinTAK or other TAK-compatible clients.
-- Use a simple legacy TCP route when your server exposes an unauthenticated TAK ingress.
-- Use TAK-style client certificate enrollment and then publish over authenticated mTLS.
+- Publish through either legacy TCP or authenticated TAK mTLS.
+- Advertise controlled Arma 3 UAVs to ATAK UAS Tool over MAVLink/UDP.
+- Expose UAV callsign, home position, battery percentage, landed state, FPV/turret cameras, SPI/POI support and video stream URI to ATAK.
+- Receive supported UAS Tool actions and translate them into Arma 3 UAV behavior through engine state, movement commands and waypoints.
 
 ## Main Guides
 
 - [Mission Maker Guide](./Arma-3-Mission-Maker-Guide)
 - [Player Guide](./Arma-3-Players-Guide)
+- [UAS Guide](./UAS-Guide)
 - [Video Streaming Guide](./Video-Streaming-Guide)
 
 ## Get in Touch

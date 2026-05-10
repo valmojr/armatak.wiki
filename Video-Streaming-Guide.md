@@ -1,9 +1,36 @@
 # Video Streaming
 
-ATAK allow users to connect into a video feed provider, it was designed to be allow video feed from street camera, drones, and operator cameras, we can simulate this in Arma 3 by creating a video stream from the screen and sharing it into a MediaMTX server. You can find information about installing MediaMTX here, and it also comes installed with OpenTakServer by default, just make sure it is working by going into the OTS Web UI and generating a video stream from the browser. ARMATAK can create/stop a video feed from Arma 3 using FFMEG, here is how:
+ATAK can connect to external video feeds from drones, fixed cameras and operator cameras. ARMATAK can advertise a video URL to ATAK and UAS Tool, but the stream itself still needs to be hosted by a reachable video server such as MediaMTX.
 
-1. Make sure you have a configured RTSP video stream protocol provider like [MediaMTX](https://github.com/bluenviron/mediamtx) configured, if you have installed OTS using the default installation script it should be there
-2. Install [FFMPEG for Windows](https://www.ffmpeg.org/download.html) on the streamer's machine
-3. Open the mission
-4. Add the ARMATAK Video Provider Module in 3Den Editor and fill the MediaMTX Address, Port and authentication from a user (usually administrator, password)
-5. In game, you or your player's can start a video stream using the ACE Self Action menu
+A common local setup is to capture the Arma 3 screen with FFmpeg and publish it to MediaMTX as RTSP.
+
+## Basic Setup
+
+1. Install and configure an RTSP provider such as [MediaMTX](https://github.com/bluenviron/mediamtx). OpenTAKServer installations often include MediaMTX by default.
+2. Install [FFmpeg for Windows](https://www.ffmpeg.org/download.html) on the streaming machine.
+3. Open the Arma 3 mission.
+5. Fill the MediaMTX stream address (it must contain the protocol and auth information if needed) on the desired entity.
+6. In game, start or stop the video stream through the ACE self interaction menu.
+
+## Using Video With UAS Tool
+
+For drones, configure either:
+
+- a per-UAV `Video Feed URL` in 3DEN, or
+- the session-level `Video Feed URL (Optional)` in the `Connect to EUD` dialog.
+
+ARMATAK advertises that URL to UAS Tool through MAVLink video stream messages. The EUD must be able to reach the URL directly over the network.
+
+Example RTSP URL:
+
+`rtsp://192.168.1.50:8554/fpv`
+
+## Troubleshooting
+
+If ATAK or UAS Tool cannot show the video:
+
+- test the stream URL from another device on the same network
+- confirm Windows firewall allows the stream server port
+- confirm the URL uses the PC LAN address, not `localhost`
+- confirm MediaMTX or your chosen server is actually receiving frames
+- check that UAS Tool selected the correct camera/video entry
