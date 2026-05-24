@@ -22,8 +22,9 @@ It supports three main workflows:
 ## Main Guides
 
 - [Mission Maker Guide](./Arma-3-Mission-Maker-Guide)
+- [Mission Maker Function Reference](./Mission-Maker-Function-Reference)
 - [Player Guide](./Arma-3-Players-Guide)
-- [UAS Guide](./UAS-Guide)
+- [UAS Guide](./UAS-Tools-Guide)
 - [Video Streaming Guide](./Video-Streaming-Guide)
 
 ## Get in Touch

@@ -80,6 +80,12 @@ The server-side router currently emits CoT for:
 
 The router runs continuously while the mission is active and republishes the synced entities on a timed loop.
 
+## Scripted Mission Functions
+
+Mission scripts can also publish reports, drawings, routes, UAS CoTs and cleanup messages directly through ARMATAK functions.
+
+See the [Mission Maker Function Reference](./Mission-Maker-Function-Reference) for function signatures and SQF examples.
+
 ## Recommended IronTAK Setup
 
 If you use IronTAK:
